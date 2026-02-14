@@ -1,24 +1,36 @@
 'use client';
-import Navigation from "@/components/dashboard/navigation";
 import { useState } from "react";
 import Navbar from "@/components/home/NavBar";
 import SideBar from "@/components/home/SideBar";
+
 export default function RootLayout({
     children,
 }: Readonly<{
     children: React.ReactNode;
 }>) {
-    const [isOpen, setIsopen] = useState<boolean>(false);
+    const [sidebarExpanded, setSidebarExpanded] = useState(false);
 
     return (
-        <div className="flex h-screen overflow-hidden">
-            <SideBar />
-            <div className="flex-1 flex flex-col min-w-0">
+        <div className="min-h-screen bg-slate-50 dark:bg-slate-900">
+            {/* Top Navbar */}
+            <div className="fixed top-0 left-0 right-0 z-50 h-16">
                 <Navbar />
-                <main className="flex-1 overflow-auto">
+            </div>
+
+            {/* Desktop Sidebar - only visible on md+ screens */}
+            <div className="hidden md:block fixed top-16 left-0 bottom-0 z-40">
+                <SideBar 
+                    expanded={sidebarExpanded} 
+                    onToggle={() => setSidebarExpanded(!sidebarExpanded)} 
+                />
+            </div>
+
+            {/* Main Content */}
+            <div className="pt-16">
+                <main className="p-4 md:p-6">
                     {children}
                 </main>
             </div>
-        </div >
+        </div>
     );
 }

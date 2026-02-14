@@ -47,44 +47,48 @@ const CreateBtn = () => {
     }, []);
 
     return (
-        <div >
+        <div>
             <Button
-                className="flex items-center gap-1 sm:gap-2 px-2 sm:px-4 py-1 sm:py-2 cursor-pointer text-white"
+                className="flex items-center gap-2 px-4 py-2 cursor-pointer text-white bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 border-0 shadow-lg hover:shadow-xl transition-all duration-200 rounded-xl"
                 onClick={() => {
                     if (!user) {
-                        setShowLoginModal(true); // popup connexion
+                        setShowLoginModal(true);
                     } else {
-                        router.push("/dashboard/quiz/create"); // redirection normale
+                        router.push("/dashboard/quiz/create");
                     }
                 }}
             >
                 <PlusCircle size={20} />
-                {/* Texte caché sur sm */}
-                <span className="hidden sm:inline">Créer un Quiz</span>
+                <span className="hidden sm:inline font-medium">Créer un Quiz</span>
             </Button>
 
 
-
-            {/* 🚨 POPUP LOGIN */}
+            {/* Login Modal */}
             <Dialog open={showLoginModal} onOpenChange={setShowLoginModal}>
-                <DialogContent className="bg-white">
+                <DialogContent className="bg-white dark:bg-slate-800">
                     <DialogHeader>
-                        <DialogTitle>Connexion requise</DialogTitle>
-                        <DialogDescription>
+                        <DialogTitle className="flex items-center gap-2">
+                            <span className="bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">
+                                Connexion requise
+                            </span>
+                        </DialogTitle>
+                        <DialogDescription className="text-slate-600 dark:text-slate-300">
                             Vous devez être connecté pour créer un quiz.
                         </DialogDescription>
                     </DialogHeader>
                     <DialogFooter className="flex justify-end gap-2">
-                        <Button variant="outline" onClick={() => setShowLoginModal(false)}
+                        <Button 
+                            variant="outline" 
+                            onClick={() => setShowLoginModal(false)}
                             className="cursor-pointer"
                         >
                             Annuler
                         </Button>
                         <Button
-                            className="cursor-pointer text-white"
+                            className="cursor-pointer text-white bg-gradient-to-r from-indigo-600 to-purple-600 border-0"
                             onClick={() => {
                                 setShowLoginModal(false);
-                                router.push("/sign/sign-in"); // redirection login
+                                router.push("/sign/sign-in");
                             }}
                         >
                             Se connecter

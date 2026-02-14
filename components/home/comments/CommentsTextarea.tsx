@@ -72,13 +72,13 @@ const CommentsTextArea = ({
                     <img
                         src={user.image}
                         alt={user.name || "Avatar"}
-                        className="w-12 h-12 rounded-full object-cover"
+                        className="w-10 h-10 rounded-full object-cover border-2 border-white/20"
                     />
                 )}
 
                 <Textarea
                     value={comment}
-                    className="border border-gray-200 w-full"
+                    className="border border-white/20 bg-white/10 text-white placeholder:text-white/50 w-full rounded-xl"
                     placeholder="Ajouter un commentaire..."
                     onFocus={() => {
                         if (!user) {
@@ -94,9 +94,9 @@ const CommentsTextArea = ({
             </div>
 
             {onFocus && user && (
-                <div className="flex justify-end space-x-4 text-white ">
+                <div className="flex justify-end gap-3">
                     <Button
-                        className="cursor-pointer bg-gray-200 hover:bg-gray-300 text-black"
+                        className="cursor-pointer bg-white/10 hover:bg-white/20 text-white border border-white/20"
                         onClick={() => setOnfocus(false)}
                     >
                         Annuler

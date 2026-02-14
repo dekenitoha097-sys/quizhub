@@ -47,27 +47,29 @@ const GetComments = ({ comments, setCommentsGet, quiz_id }: Props) => {
 
     return (
         <div className="w-full">
-            <h2 className="text-xl font-bold mb-4">
+            <h2 className="text-xl font-bold mb-4 text-white">
                 Commentaires ({comments.length ? comments.length : "0"})
             </h2>
-            <div className="space-y-4 bg-base-200 p-4">
-                {comments.map((comment, index) => (
-                    <div key={index} className="flex items-start gap-3">
-                        <img
-                            src={comment.user_image}
-                            alt="avatar"
-                            className="w-8 h-8 rounded-full object-cover"
-                        />
-                        <div className="text-sm">
-                            <p className="font-medium text-gray-800">{comment.user_name}</p>
-                            <p className="text-gray-700">{comment.content}</p>
-                            <p className="text-xs text-gray-500 mt-0.5">{timeSince(comment.createdAt)}</p>
+            <div className="space-y-3 bg-white/5 p-4 rounded-xl border border-white/10">
+                {comments.length === 0 ? (
+                    <p className="text-white/50 text-sm text-center py-4">Aucun commentaire pour le moment</p>
+                ) : (
+                    comments.map((comment, index) => (
+                        <div key={index} className="flex items-start gap-3 p-3 bg-white/5 rounded-lg">
+                            <img
+                                src={comment.user_image}
+                                alt="avatar"
+                                className="w-10 h-10 rounded-full object-cover border-2 border-white/20"
+                            />
+                            <div className="text-sm flex-1">
+                                <p className="font-medium text-white">{comment.user_name}</p>
+                                <p className="text-white/80">{comment.content}</p>
+                                <p className="text-xs text-white/50 mt-1">{timeSince(comment.createdAt)}</p>
+                            </div>
                         </div>
-                    </div>
-                ))}
+                    ))
+                )}
             </div>
-
-
         </div>
     );
 }

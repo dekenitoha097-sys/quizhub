@@ -44,7 +44,7 @@ const AddComment = ({ comment, quiz_id, user_image, user_name, setComments,setCo
     return (
         <Button
             disabled={comment.trim() === ""}
-            className="cursor-pointer bg-blue-500"
+            className="cursor-pointer bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-medium px-4 py-2 rounded-xl"
             onClick={handleAddComment}
         >{loading ? <span className="loading loading-spinner loading-md"></span> : "Commenter"}</Button>
     );

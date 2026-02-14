@@ -50,8 +50,20 @@ function shuffleArray(array: Quiz[]) {
 
 export async function GET(req: Request) {
     try {
+        const { searchParams } = new URL(req.url);
+        const search = searchParams.get("search");
+        
+        let query = "SELECT * FROM quiz WHERE visibility = 'public'";
+        let params: string[] = [];
+        
+        if (search && search.trim() !== "") {
+            query = "SELECT * FROM quiz WHERE visibility = 'public' AND title LIKE ?";
+            params = [`%${search}%`];
+        }
+
         const [data] = await connexion.execute(
-            "SELECT * FROM quiz WHERE visibility = 'public'"
+            query,
+            params
         );
 
         const shuffledData = shuffleArray(data as Quiz[]);

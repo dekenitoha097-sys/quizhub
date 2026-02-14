@@ -36,3 +36,37 @@
 .scrollbar-hide {
   scrollbar-width: none;
 }
+
+/* Responsive utilities for quiz_hub */
+@media (max-width: 640px) {
+  .logo-icon {
+    width: 28px;
+    height: 28px;
+    font-size: 14px;
+  }
+  
+  .navbar {
+    padding: 0.5rem 1rem;
+  }
+  
+  /* Smaller touch targets */
+  button, input, select, textarea {
+    min-height: 40px;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 1024px) {
+  button, input, select, textarea {
+    min-height: 44px;
+  }
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Prevent horizontal scroll */
+body {
+  overflow-x: hidden;
+}

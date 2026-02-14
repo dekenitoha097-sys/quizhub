@@ -11,27 +11,25 @@ type Props = {
 
 const MultipleCreateButton = ({ quizInputs, setQuizinputs }: Props) => {
   return (
-    <div className="pt-2">
-      <button
-        className="flex items-center gap-2 px-4 py-2 bg-green-500 text-white rounded-md hover:bg-green-600 transition-colors text-sm"
-        onClick={() => {
-          setQuizinputs(prev => [
-            ...prev,
-            {
-              title: '',
-              choice: [
-                { proposition: '', isChecked: false },
-                { proposition: '', isChecked: false }
-              ],
-              type: 'multiple'
-            }
-          ])
-        }}
-      >
-        <CheckSquare className="w-4 h-4" />
-        Choix multiple
-      </button>
-    </div>
+    <button
+      className="flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white rounded-xl transition-all duration-200 shadow-lg hover:shadow-xl text-sm font-medium"
+      onClick={() => {
+        setQuizinputs(prev => [
+          ...prev,
+          {
+            title: '',
+            choice: [
+              { proposition: '', isChecked: false },
+              { proposition: '', isChecked: false }
+            ],
+            type: 'multiple'
+          }
+        ])
+      }}
+    >
+      <CheckSquare className="w-4 h-4" />
+      Question à choix multiple
+    </button>
   );
 }
 

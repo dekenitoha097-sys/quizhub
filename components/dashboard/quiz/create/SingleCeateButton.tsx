@@ -2,7 +2,7 @@
 
 import { QuizInput } from "@/lib/type";
 import { SetStateAction } from "react";
-import { CircleDot } from 'lucide-react';
+import { CircleDot, Plus } from 'lucide-react';
 
 type Props = {
   quizInputs: QuizInput[],
@@ -11,25 +11,23 @@ type Props = {
 
 const SingleCreateButton = ({ quizInputs, setQuizinputs }: Props) => {
   return (
-    <div className="pt-2">
-      <button
-        className="flex items-center gap-2 px-4 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600 transition-colors text-sm"
-        onClick={() => {
-          setQuizinputs(prev => [
-            ...prev,
-            {
-              title: '',
-              choice: ['', ''],
-              trueResponse: '',
-              type: 'unique'
-            }
-          ])
-        }}
-      >
-        <CircleDot className="w-4 h-4" />
-        Choix unique
-      </button>
-    </div>
+    <button
+      className="flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white rounded-xl transition-all duration-200 shadow-lg hover:shadow-xl text-sm font-medium"
+      onClick={() => {
+        setQuizinputs(prev => [
+          ...prev,
+          {
+            title: '',
+            choice: ['', ''],
+            trueResponse: '',
+            type: 'unique'
+          }
+        ])
+      }}
+    >
+      <CircleDot className="w-4 h-4" />
+      Question à choix unique
+    </button>
   );
 }
 

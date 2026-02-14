@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useRef } from "react";
 import { SetStateAction } from "react";
 import { SendComponent } from "./SendComponent";
+import { CheckCircle, AlertCircle, Save, Send } from "lucide-react";
 
 type Props = {
     QuizInputs: QuizInput[],
@@ -20,8 +21,8 @@ type Props = {
 
 const SendSaveBtn = ({ QuizInputs, title, setTitle, description, setDescription, setVisibility, visibility, category, dificult, setCategory, setDificult }: Props) => {
     const ref = useRef<HTMLDialogElement>(null)
-    const [type, setType] = useState<string>(''); // Titre de la modale
-    const [message, setMessage] = useState<string>(''); // Message de la modale
+    const [type, setType] = useState<string>('');
+    const [message, setMessage] = useState<string>('');
     const [valid, setValid] = useState<boolean>(false)
 
     const handleSend = () => {
@@ -71,32 +72,77 @@ const SendSaveBtn = ({ QuizInputs, title, setTitle, description, setDescription,
                     return;
                 }
             }
+            
+            // Check for multiple choice
+            if (quiz.type === "multiple") {
+                const hasCorrectAnswer = (quiz.choice as Multiple[]).some(c => c.isChecked);
+                if (!hasCorrectAnswer) {
+                    setType("Bonne réponse manquante");
+                    setMessage(`Veuillez sélectionner au moins une bonne réponse pour la question ${i + 1}.`);
+                    ref.current?.showModal();
+                    return;
+                }
+            }
         }
         setValid(true)
     };
 
 
     return (
-        <div className="flex justify-end gap-4 p-4">
-            <button className="btn btn-primary" onClick={handleSend}>Cree votre quiz</button>
-            <button className="btn btn-primary">Brouillon</button>
+        <div className="flex justify-end gap-4 p-4 bg-white dark:bg-slate-800 rounded-2xl shadow-lg border border-slate-200 dark:border-slate-700">
+            <button 
+                className="btn btn-outline border-slate-300 dark:border-slate-600 gap-2"
+            >
+                <Save className="w-4 h-4" />
+                Brouillon
+            </button>
 
-            <dialog ref={ref} className="modal">
-                <div className="modal-box">
-                    <h3 className="font-bold text-lg">{type}</h3>
-                    <p className="py-4">{message}</p>
+            <button 
+                className="btn btn-primary bg-gradient-to-r from-indigo-600 to-purple-600 border-0 gap-2"
+                onClick={handleSend}
+            >
+                <Send className="w-4 h-4" />
+                Créer le quiz
+            </button>
+
+            <dialog ref={ref} className="modal modal-bottom sm:modal-middle">
+                <div className="modal-box bg-white dark:bg-slate-800">
+                    <h3 className="font-bold text-lg flex items-center gap-2">
+                        <AlertCircle className="w-5 h-5 text-amber-500" />
+                        {type}
+                    </h3>
+                    <p className="py-4 text-slate-600 dark:text-slate-300">
+                        {message}
+                    </p>
                     <div className="modal-action">
                         <form method="dialog">
-                            <button className="btn" onClick={() => setMessage('')}>Corriger</button>
+                            <button className="btn btn-primary" onClick={() => setMessage('')}>
+                                <CheckCircle className="w-4 h-4 mr-2" />
+                                Corriger
+                            </button>
                         </form>
                     </div>
                 </div>
+                <form method="dialog" className="modal-backdrop">
+                    <button>Fermer</button>
+                </form>
             </dialog>
 
-            <SendComponent QuizInputs={QuizInputs} title={title} setTitle={setTitle} description={description} setDescription={setDescription} valid={valid} setValid={setValid}
-                setVisibility={setVisibility} visibility={visibility}
-                setCategory={setCategory} setDificult={setDificult}
-                dificult={dificult} category={category} />
+            <SendComponent 
+                QuizInputs={QuizInputs} 
+                title={title} 
+                setTitle={setTitle} 
+                description={description} 
+                setDescription={setDescription} 
+                valid={valid} 
+                setValid={setValid}
+                setVisibility={setVisibility} 
+                visibility={visibility}
+                setCategory={setCategory}
+                setDificult={setDificult}
+                dificult={dificult} 
+                category={category} 
+            />
         </div>
     );
 }

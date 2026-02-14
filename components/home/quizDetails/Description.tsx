@@ -14,8 +14,8 @@ const Description = ({ quiz }: Props) => {
   };
 
   return (
-    <details className="collapse collapse-arrow border border-base-300 bg-base-300 rounded-lg">
-      <summary className="collapse-title text-md font-medium cursor-pointer flex items-center justify-between">
+    <details className="collapse collapse-arrow border border-white/10 bg-white/5 rounded-lg">
+      <summary className="collapse-title text-md font-medium cursor-pointer flex items-center justify-between text-white">
         <span className="inline-flex items-center gap-1">
           Description 
         </span>
@@ -32,11 +32,11 @@ const Description = ({ quiz }: Props) => {
       </summary>
 
       <div className="collapse-content flex flex-col gap-2 mt-2">
-        <p className="text-gray-700 text-sm font-medium flex items-center gap-1">
-          <span className="text-blue-500 font-bold">{quiz?.vues}</span>{" "}
+        <p className="text-white/70 text-sm font-medium flex items-center gap-1">
+          <span className="text-indigo-400 font-bold">{quiz?.vues}</span>{" "}
           vue{quiz && quiz.vues > 1 ? "s" : ""}
         </p>
-        <p className="text-gray-600 text-sm">{quiz?.description}</p>
+        <p className="text-white/80 text-sm">{quiz?.description}</p>
       </div>
     </details>
   );

@@ -46,23 +46,18 @@ const ResolveQuiz = ({ id }: Props) => {
     }, [id]);
 
     return (
-        <div className="w-full space-y-2">
-            <div className="p-1 border border-gray-200 h-[600px] rounded-md flex items-center justify-center w-full bg-base-200  md:p-2"
-                style={{
-                    backgroundImage: "url('/quiz_bg.png')",
-                    backgroundSize: "cover",
-                }}
+        <div className="w-full space-y-4">
+            <div className="p-1 border border-white/10 h-[600px] rounded-md flex items-center justify-center w-full bg-gradient-to-br from-indigo-900 via-purple-900 to-pink-900 md:p-2"
             >
                 <ShowQuiz quiz={quiz} />
             </div>
 
-            <>
+            <div className="bg-slate-900 p-4 -mt-2 rounded-xl">
                 <QuizTitle title={quiz?.title} isLoading={loading} />
                 <Description quiz={quiz} />
                 <CommentsTextArea comment={comment} setComments={setComments} quiz_id={quiz?.id} setCommentsGet={setCommentsGet} />
                 <GetComments comments={comments} setCommentsGet={setCommentsGet} quiz_id={quiz?.id} />
-            </>
-
+            </div>
         </div>
     );
 };

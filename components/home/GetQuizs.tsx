@@ -3,7 +3,7 @@ import React, { SetStateAction, useEffect, useState } from 'react';
 import QuizCard from './Quiz';
 import { Quiz } from '@/lib/type';
 import Skeleton from './Skeleton';
-import { AlertCircle } from "lucide-react"; // icône lucide
+import { AlertCircle } from "lucide-react";
 
 
 type Props = {
@@ -40,12 +40,14 @@ export default function QuizList({ quizs, setQuizs }: Props) {
 
 
     const liste = Array.from({ length: 30 })
-    if (quizs.length === 0) {
+    if (quizs.length === 0 && !isLoading) {
         return (
-            <div className="flex flex-col items-center justify-center h-64 text-gray-500 w-full" >
-                <AlertCircle className="w-16 h-16 mb-4 text-gray-400" />
-                <p className="text-lg font-medium">Aucun résultat</p>
-                <p className="text-sm text-gray-400">
+            <div className="flex flex-col items-center justify-center py-20 text-slate-500 dark:text-slate-400 w-full" >
+                <div className="bg-slate-100 dark:bg-slate-800 p-4 rounded-full mb-4">
+                    <AlertCircle className="w-12 h-12 text-slate-400" />
+                </div>
+                <p className="text-lg font-semibold text-slate-700 dark:text-slate-300">Aucun résultat</p>
+                <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
                     Essayez une autre catégorie ou mot-clé
                 </p>
             </div>
@@ -53,7 +55,7 @@ export default function QuizList({ quizs, setQuizs }: Props) {
     }
 
     return (
-        <div className="p-0 py-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 w-full">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 w-full">
             {isLoading ?
                 liste.map((skeleton, key) => (
                     <Skeleton key={key} />

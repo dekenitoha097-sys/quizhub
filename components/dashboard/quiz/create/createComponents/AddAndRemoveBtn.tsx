@@ -3,7 +3,7 @@
 import { QuizInput } from "@/lib/type";
 import { Multiple } from "@/lib/type";
 import { SetStateAction, useRef, useState } from "react";
-import { Plus, Minus, Trash } from 'lucide-react';
+import { Plus, Minus, Trash2, AlertTriangle } from 'lucide-react';
 
 type Props = {
     quizInputs: QuizInput;
@@ -18,12 +18,12 @@ const AddAndRemoveBtn = ({ quizInputs, setQuizinputs, QuizInputs, groupkey }: Pr
 
     const showTempMessage = (msg: string) => {
         setMessage(msg);
-        setTimeout(() => setMessage(""), 2000); // disparait après 2s
+        setTimeout(() => setMessage(""), 3000);
     };
 
     const addChoice = () => {
         if (QuizInputs[groupkey].choice.length >= 6) {
-            showTempMessage("Impossible d'ajouter plus de 6 propositions");
+            showTempMessage("Maximum 6 propositions atteint");
             return;
         }
         const copies = [...QuizInputs];
@@ -37,7 +37,7 @@ const AddAndRemoveBtn = ({ quizInputs, setQuizinputs, QuizInputs, groupkey }: Pr
 
     const removeChoice = () => {
         if (QuizInputs[groupkey].choice.length <= 2) {
-            showTempMessage("Il doit rester au moins 2 propositions");
+            showTempMessage("Minimum 2 propositions requis");
             return;
         }
         const copies = [...QuizInputs];
@@ -57,51 +57,65 @@ const AddAndRemoveBtn = ({ quizInputs, setQuizinputs, QuizInputs, groupkey }: Pr
     };
 
     return (
-        <div className="flex flex-col gap-2 mt-2">
-            <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-col gap-2 mt-3 pt-3 border-t border-slate-100 dark:border-slate-600">
+            <div className="flex flex-wrap items-center gap-2">
                 <button
                     onClick={addChoice}
-                    className="flex items-center justify-center w-10 h-10 bg-green-200 text-green-700 rounded-lg hover:bg-green-300 transition"
+                    className="flex items-center justify-center w-9 h-9 bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 rounded-lg hover:bg-emerald-200 dark:hover:bg-emerald-900/50 transition"
+                    title="Ajouter une proposition"
                 >
                     <Plus size={18} />
                 </button>
 
                 <button
                     onClick={removeChoice}
-                    className="flex items-center justify-center w-10 h-10 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition"
+                    className="flex items-center justify-center w-9 h-9 bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-600 transition"
+                    title="Supprimer une proposition"
                 >
                     <Minus size={18} />
                 </button>
 
-                <button
-                    onClick={() => modalRef.current?.showModal()}
-                    className="flex items-center gap-2 px-3 py-2 bg-red-100 text-red-700 rounded-lg hover:bg-red-200 transition"
-                >
-                    <Trash size={18} /> Supprimer
-                </button>
+                <span className="text-xs text-slate-400 ml-2">
+                    {QuizInputs[groupkey].choice.length}/6 propositions
+                </span>
             </div>
 
             {/* Message temporaire */}
-            {message && <p className="text-sm text-red-500">{message}</p>}
+            {message && (
+                <div className="flex items-center gap-2 text-sm text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-900/20 px-3 py-2 rounded-lg">
+                    <AlertTriangle className="w-4 h-4" />
+                    {message}
+                </div>
+            )}
 
             {/* Modal de confirmation */}
-            <dialog ref={modalRef} className="rounded-lg p-6 bg-white shadow-lg w-full max-w-sm">
-                <h3 className="text-lg font-semibold mb-3">Confirmation</h3>
-                <p className="text-gray-600 mb-5">Voulez-vous vraiment supprimer cet élément ?</p>
-                <div className="flex justify-end gap-3">
-                    <button
-                        onClick={deleteGroup}
-                        className="px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600 transition"
-                    >
-                        Supprimer
-                    </button>
-                    <button
-                        onClick={() => modalRef.current?.close()}
-                        className="px-4 py-2 border rounded-lg hover:bg-gray-100 transition"
-                    >
-                        Annuler
-                    </button>
+            <dialog ref={modalRef} className="modal modal-bottom sm:modal-middle">
+                <div className="modal-box bg-white dark:bg-slate-800">
+                    <h3 className="font-bold text-lg flex items-center gap-2">
+                        <AlertTriangle className="w-5 h-5 text-red-500" />
+                        Confirmer la suppression
+                    </h3>
+                    <p className="py-4 text-slate-600 dark:text-slate-300">
+                        Êtes-vous sûr de vouloir supprimer cette question ? Cette action est irréversible.
+                    </p>
+                    <div className="modal-action">
+                        <form method="dialog">
+                            <button className="btn btn-ghost">
+                                Annuler
+                            </button>
+                        </form>
+                        <button
+                            onClick={deleteGroup}
+                            className="btn btn-error text-white"
+                        >
+                            <Trash2 className="w-4 h-4" />
+                            Supprimer
+                        </button>
+                    </div>
                 </div>
+                <form method="dialog" className="modal-backdrop">
+                    <button>Fermer</button>
+                </form>
             </dialog>
         </div>
     );
